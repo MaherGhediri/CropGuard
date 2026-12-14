@@ -1,0 +1,4 @@
+# Add patterns for files DVC should ignore if needed
+.DS_Store
+Thumbs.db
+__pycache__/

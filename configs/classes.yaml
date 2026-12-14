@@ -1,0 +1,39 @@
+dataset:
+  name: PlantVillage (Tomato subset)
+  source_url: https://github.com/spMohanty/PlantVillage-Dataset
+  commit_or_version: 7f7ecc7e1eaca78107e3affe7cb5abd9427e139a
+  license: CC BY-SA 3.0 (verified from Mohanty et al. PlantVillage-Dataset)
+  verified: true
+  total_images: 18146
+  num_classes: 10
+classes:
+- id: 0
+  name: Tomato___Bacterial_spot
+  count: 2127
+- id: 1
+  name: Tomato___Early_blight
+  count: 1000
+- id: 2
+  name: Tomato___Late_blight
+  count: 1901
+- id: 3
+  name: Tomato___Leaf_Mold
+  count: 952
+- id: 4
+  name: Tomato___Septoria_leaf_spot
+  count: 1771
+- id: 5
+  name: Tomato___Spider_mites Two-spotted_spider_mite
+  count: 1676
+- id: 6
+  name: Tomato___Target_Spot
+  count: 1404
+- id: 7
+  name: Tomato___Tomato_Yellow_Leaf_Curl_Virus
+  count: 5357
+- id: 8
+  name: Tomato___Tomato_mosaic_virus
+  count: 373
+- id: 9
+  name: Tomato___healthy
+  count: 1585

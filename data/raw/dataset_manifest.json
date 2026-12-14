@@ -1,0 +1,21 @@
+{
+  "dataset": "PlantVillage (raw/color Tomato subset)",
+  "source_url": "https://github.com/spMohanty/PlantVillage-Dataset",
+  "commit_sha": "7f7ecc7e1eaca78107e3affe7cb5abd9427e139a",
+  "license": "CC BY-SA 3.0 (verified from Mohanty et al. PlantVillage-Dataset)",
+  "acquired_at_utc": "2026-12-11T15:03:01.540411+00:00",
+  "num_classes": 10,
+  "total_files": 18160,
+  "raw_class_counts": {
+    "Tomato___Bacterial_spot": 2127,
+    "Tomato___Early_blight": 1000,
+    "Tomato___healthy": 1591,
+    "Tomato___Late_blight": 1909,
+    "Tomato___Leaf_Mold": 952,
+    "Tomato___Septoria_leaf_spot": 1771,
+    "Tomato___Spider_mites Two-spotted_spider_mite": 1676,
+    "Tomato___Target_Spot": 1404,
+    "Tomato___Tomato_mosaic_virus": 373,
+    "Tomato___Tomato_Yellow_Leaf_Curl_Virus": 5357
+  }
+}

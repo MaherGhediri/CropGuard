@@ -1,0 +1,45 @@
+# CropGuard Pipeline Configuration (Initial Stage 0 Template)
+# Values will be finalized after Stage 1 dataset inspection.
+
+seed: 42
+
+data:
+  subset: "plantvillage_tomato"
+  raw_dir: "data/raw"
+  processed_dir: "data/processed"
+  splits_dir: "data/splits"
+  image_size: 224
+  train_ratio: 0.70
+  val_ratio: 0.15
+  test_ratio: 0.15
+  deduplicate: true
+
+training:
+  batch_size: 32
+  num_workers: 2
+  baseline:
+    architecture: "simple_cnn"
+    epochs: 10
+    learning_rate: 0.001
+  advanced:
+    # Candidate architectures from brief: efficientnet_v2_s or densenet121
+    architecture: "densenet121"
+    pretrained: true
+    freeze_backbone_epochs: 3
+    finetune_epochs: 7
+    learning_rate_head: 0.001
+    learning_rate_finetune: 0.0001
+    early_stopping_patience: 3
+    use_class_weights: true # Justified by 14.362x class imbalance (373 vs 5357) in Stage 1 audit
+
+export:
+  opset_version: 17
+  atol: 1.0e-4
+  rtol: 1.0e-3
+
+promotion:
+  min_val_macro_f1: 0.85
+  min_accuracy: 0.70
+  min_macro_f1: 0.65
+  require_improvement_over_prod: true
+  max_cpu_latency_ms: 250.0

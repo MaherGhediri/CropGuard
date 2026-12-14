@@ -1,0 +1,21 @@
+# CropGuard Python Dependencies (Python 3.12.10, CPU-only PyTorch)
+# Install PyTorch CPU wheels first:
+#   pip install --index-url https://download.pytorch.org/whl/cpu torch==2.15.0+cpu torchvision==0.29.2+cpu
+# Then install the remaining dependencies:
+#   pip install -r requirements.txt
+
+--extra-index-url https://download.pytorch.org/whl/cpu
+
+torch==2.15.0+cpu
+torchvision==0.29.2+cpu
+onnxruntime==1.32.0
+pillow==13.0.0
+ImageHash==4.3.2
+scikit-learn==1.10.0
+pandas==3.1.2
+PyYAML==6.0.4
+dvc==3.67.1
+pytest==9.2.0
+ruff==0.17.7
+mlflow
+prefect

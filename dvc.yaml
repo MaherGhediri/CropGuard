@@ -1,0 +1,70 @@
+stages:
+  validate_split:
+    cmd: python -m cropguard.data.validate_and_split --config configs/params.yaml
+    deps:
+      - src/cropguard/data/validate_and_split.py
+      - data/raw/plantvillage_tomato
+    params:
+      - configs/params.yaml:
+          - data
+    outs:
+      - data/splits/train.csv
+      - data/splits/val.csv
+      - data/splits/test.csv
+
+  train_baseline:
+    cmd: python -m cropguard.training.train --config configs/params.yaml --model baseline
+    deps:
+      - src/cropguard/training/train.py
+      - src/cropguard/training/models.py
+      - src/cropguard/training/datasets.py
+      - data/splits/train.csv
+      - data/splits/val.csv
+    params:
+      - configs/params.yaml:
+          - training
+          - baseline
+    outs:
+      - models/baseline_simple_cnn_best.pt
+    metrics:
+      - reports/baseline_simple_cnn_val_metrics.json:
+          cache: false
+
+  train_advanced:
+    cmd: python -m cropguard.training.train --config configs/params.yaml --model advanced
+    deps:
+      - src/cropguard/training/train.py
+      - src/cropguard/training/models.py
+      - src/cropguard/training/datasets.py
+      - data/splits/train.csv
+      - data/splits/val.csv
+    params:
+      - configs/params.yaml:
+          - training
+          - advanced
+    outs:
+      - models/advanced_densenet121_best.pt
+    metrics:
+      - reports/advanced_densenet121_val_metrics.json:
+          cache: false
+
+  evaluate:
+    cmd: python -m cropguard.training.evaluate --config configs/params.yaml
+    deps:
+      - src/cropguard/training/evaluate.py
+      - models/baseline_simple_cnn_best.pt
+      - models/advanced_densenet121_best.pt
+      - data/splits/val.csv
+      - data/splits/test.csv
+    params:
+      - configs/params.yaml:
+          - evaluation
+
+  export_onnx:
+    cmd: python -m cropguard.inference.export_onnx --config configs/params.yaml
+    deps:
+      - src/cropguard/inference/export_onnx.py
+      - models/advanced_densenet121_best.pt
+    outs:
+      - models/cropguard_model.onnx
+      - models/model_metadata.json

@@ -1,0 +1,136 @@
+{
+  "dataset_source": {
+    "dataset": "PlantVillage (raw/color Tomato subset)",
+    "source_url": "https://github.com/spMohanty/PlantVillage-Dataset",
+    "commit_sha": "7f7ecc7e1eaca78107e3affe7cb5abd9427e139a",
+    "license": "CC BY-SA 3.0 (verified from Mohanty et al. PlantVillage-Dataset)",
+    "acquired_at_utc": "2026-12-11T15:03:01.540411+00:00",
+    "num_classes": 10,
+    "total_files": 18160,
+    "raw_class_counts": {
+      "Tomato___Bacterial_spot": 2127,
+      "Tomato___Early_blight": 1000,
+      "Tomato___healthy": 1591,
+      "Tomato___Late_blight": 1909,
+      "Tomato___Leaf_Mold": 952,
+      "Tomato___Septoria_leaf_spot": 1771,
+      "Tomato___Spider_mites Two-spotted_spider_mite": 1676,
+      "Tomato___Target_Spot": 1404,
+      "Tomato___Tomato_mosaic_virus": 373,
+      "Tomato___Tomato_Yellow_Leaf_Curl_Virus": 5357
+    }
+  },
+  "seed": 42,
+  "corrupt_files_count": 0,
+  "corrupt_files": [],
+  "deduplication": {
+    "total_valid_images": 18160,
+    "exact_duplicates_removed": 14,
+    "unique_images_after_exact_dedup": 18146,
+    "near_dup_hamming_threshold": 4,
+    "near_dup_groups_count": 51,
+    "near_dup_images_in_groups": 103
+  },
+  "splits": {
+    "train": 12699,
+    "val": 2722,
+    "test": 2725,
+    "total": 18146
+  },
+  "imbalance_ratio_max_min": 14.362,
+  "image_resolutions_observed": [
+    "256x256"
+  ],
+  "per_class": [
+    {
+      "class_id": 0,
+      "name": "Tomato___Bacterial_spot",
+      "train": 1489,
+      "val": 318,
+      "test": 320,
+      "total": 2127,
+      "train_class_weight": 0.852854
+    },
+    {
+      "class_id": 1,
+      "name": "Tomato___Early_blight",
+      "train": 700,
+      "val": 150,
+      "test": 150,
+      "total": 1000,
+      "train_class_weight": 1.814143
+    },
+    {
+      "class_id": 2,
+      "name": "Tomato___Late_blight",
+      "train": 1331,
+      "val": 285,
+      "test": 285,
+      "total": 1901,
+      "train_class_weight": 0.954095
+    },
+    {
+      "class_id": 3,
+      "name": "Tomato___Leaf_Mold",
+      "train": 666,
+      "val": 143,
+      "test": 143,
+      "total": 952,
+      "train_class_weight": 1.906757
+    },
+    {
+      "class_id": 4,
+      "name": "Tomato___Septoria_leaf_spot",
+      "train": 1239,
+      "val": 266,
+      "test": 266,
+      "total": 1771,
+      "train_class_weight": 1.024939
+    },
+    {
+      "class_id": 5,
+      "name": "Tomato___Spider_mites Two-spotted_spider_mite",
+      "train": 1174,
+      "val": 252,
+      "test": 250,
+      "total": 1676,
+      "train_class_weight": 1.081687
+    },
+    {
+      "class_id": 6,
+      "name": "Tomato___Target_Spot",
+      "train": 982,
+      "val": 210,
+      "test": 212,
+      "total": 1404,
+      "train_class_weight": 1.293177
+    },
+    {
+      "class_id": 7,
+      "name": "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
+      "train": 3749,
+      "val": 804,
+      "test": 804,
+      "total": 5357,
+      "train_class_weight": 0.33873
+    },
+    {
+      "class_id": 8,
+      "name": "Tomato___Tomato_mosaic_virus",
+      "train": 261,
+      "val": 56,
+      "test": 56,
+      "total": 373,
+      "train_class_weight": 4.865517
+    },
+    {
+      "class_id": 9,
+      "name": "Tomato___healthy",
+      "train": 1108,
+      "val": 238,
+      "test": 239,
+      "total": 1585,
+      "train_class_weight": 1.146119
+    }
+  ]
+}

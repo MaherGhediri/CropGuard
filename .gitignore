@@ -1,0 +1,54 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+dist/
+build/
+.venv/
+venv/
+env/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Environment & Secrets
+.env
+.env.*
+!.env.example
+
+# Node / Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+
+# Data & Model Artifacts (managed by DVC / MLflow, not Git)
+# DVC creates local .gitignore files next to tracked targets; keep .dvc files tracked
+models/*.pt
+models/*.pth
+models/*.onnx
+models/*.onnx.data
+models/*.ckpt
+
+# MLflow & Prefect local state
+mlruns/
+mlartifacts/
+mlflow.db
+.prefect/
+
+# Logs & Generated Reports
+logs/
+*.log
+reports/*.html
+reports/*.png
+!reports/.gitkeep
+
+# Notebooks checkpoints
+.ipynb_checkpoints/
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

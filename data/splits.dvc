@@ -1,0 +1,6 @@
+outs:
+- md5: 65d94930a9eb57c7708737fc5af82d33.dir
+  size: 4472985
+  nfiles: 3
+  hash: md5
+  path: splits
